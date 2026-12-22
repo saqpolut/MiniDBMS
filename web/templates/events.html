@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="panel">
+    <div class="panel-header">
+      <div>
+        <h2>Поиск и фильтры</h2>
+        <p class="muted">Поиск выполняется по атрибутам события. Строка поиска поддерживает регулярные выражения.</p>
+      </div>
+      <div class="export-actions">
+        <button id="export-json" class="button button-secondary" type="button">Экспорт JSON</button>
+        <button id="export-csv" class="button button-secondary" type="button">Экспорт CSV</button>
+      </div>
+    </div>
+
+    <form id="filters-form" class="filters-grid">
+      <label class="field">
+        <span>Поиск (regex)</span>
+        <input name="q" placeholder="например: sudo|failed">
+      </label>
+      <label class="field">
+        <span>Поле поиска</span>
+        <select name="field">
+          <option value="">Все поля</option>
+          <option value="timestamp">timestamp</option>
+          <option value="hostname">hostname</option>
+          <option value="source">source</option>
+          <option value="event_type">event_type</option>
+          <option value="severity">severity</option>
+          <option value="user">user</option>
+          <option value="process">process</option>
+          <option value="command">command</option>
+          <option value="raw_log">raw_log</option>
+          <option value="agent_id">agent_id</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Источник</span>
+        <input name="source" placeholder="syslog / auth / auditd / bash_history">
+      </label>
+      <label class="field">
+        <span>Тип события</span>
+        <input name="event_type" placeholder="service_start">
+      </label>
+      <label class="field">
+        <span>Severity</span>
+        <input name="severity" placeholder="low / medium / high">
+      </label>
+      <label class="field">
+        <span>Хост</span>
+        <input name="hostname">
+      </label>
+      <label class="field">
+        <span>Пользователь</span>
+        <input name="user">
+      </label>
+      <label class="field">
+        <span>Процесс</span>
+        <input name="process">
+      </label>
+      <label class="field">
+        <span>Агент</span>
+        <input name="agent_id">
+      </label>
+      <label class="field">
+        <span>Дата/время от</span>
+        <input name="date_from" type="datetime-local" step="1">
+      </label>
+      <label class="field">
+        <span>Дата/время до</span>
+        <input name="date_to" type="datetime-local" step="1">
+      </label>
+      <div class="filter-actions">
+        <button class="button" type="submit">Найти</button>
+        <button id="reset-filters" class="button button-secondary" type="button">Сбросить</button>
+      </div>
+    </form>
+    <div id="events-status" class="status">Загрузка...</div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header">
+      <h2>События</h2>
+      <div id="events-count" class="muted"></div>
+    </div>
+    <div id="events-empty" class="empty" hidden>События не найдены.</div>
+    <div class="table-wrap">
+      <table class="data-table events-table">
+        <thead>
+          <tr>
+            <th>Время</th>
+            <th>Хост</th>
+            <th>Источник</th>
+            <th>Тип</th>
+            <th>Severity</th>
+            <th>Пользователь</th>
+            <th>Процесс</th>
+          </tr>
+        </thead>
+        <tbody id="events-body"></tbody>
+      </table>
+    </div>
+    <div class="load-more-wrap">
+      <button id="load-more" class="button button-secondary" type="button" hidden>Загрузить ещё</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Карточка события</h2>
+    <div id="event-details-empty" class="empty">Выберите событие в таблице.</div>
+    <pre id="event-details" class="details" hidden></pre>
+  </section>
+{% endblock %}
+{% block scripts %}
+  <script src="/static/events.js"></script>
+{% endblock %}

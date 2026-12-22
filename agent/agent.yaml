@@ -1,0 +1,35 @@
+server:
+  host: "127.0.0.1"
+  port: 8080
+
+database:
+  name: "my_database"
+  collection: "security_events"
+  
+filters:
+  exclude_processes: ["siem-agent", "tracker-miner-fs-3"]
+  exclude_raw_contains: ["Overwriting existing binding"]
+
+
+logging:
+  agent_id: "agent-ubuntu-01"
+  send_interval: 10
+  batch_size: 100
+  queue_path: "agent/pending_events.json"
+
+sources:
+  syslog:
+    enabled: true
+    path: "/var/log/syslog"
+
+  auth:
+    enabled: true
+    path: "/var/log/auth.log"
+
+  auditd:
+    enabled: true
+    path: "/var/log/audit/audit.log"
+
+  bash_history:
+    enabled: true
+    path: "/home/polina/.bash_history"

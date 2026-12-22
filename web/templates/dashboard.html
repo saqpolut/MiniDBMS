@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block head %}
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+{% endblock %}
+{% block content %}
+  <div class="dashboard-meta">
+    <div id="dashboard-status" class="status">Загрузка данных...</div>
+    <div id="dashboard-updated" class="muted"></div>
+  </div>
+
+  <div class="dashboard-grid">
+    <section class="panel">
+      <h2>Активные агенты</h2>
+      <p class="muted">Источник: пакеты агента (`agent_id`, `timestamp`).</p>
+      <div id="agents-empty" class="empty" hidden>Нет данных об агентах.</div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Агент</th><th>Последняя активность</th></tr></thead>
+          <tbody id="agents-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Последние входы в систему</h2>
+      <p class="muted">Последние 10 событий аутентификации/входа. Успех/неуспех определяется только по явным признакам в данных; иначе «неизвестно».</p>
+      <div id="logins-empty" class="empty" hidden>Нет данных о входах.</div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Время</th><th>Пользователь</th><th>Хост</th><th>Результат</th><th>Событие</th></tr></thead>
+          <tbody id="logins-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Список хостов</h2>
+      <p class="muted">Активные хосты и число событий за последние 24 часа.</p>
+      <div id="hosts-empty" class="empty" hidden>Нет данных о хостах за последние 24 часа.</div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Хост</th><th>Событий за сутки</th></tr></thead>
+          <tbody id="hosts-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Топ событий по типу</h2>
+      <p class="muted">Распределение `event_type` за последние 24 часа.</p>
+      <div id="types-empty" class="empty" hidden>Нет данных за последние 24 часа.</div>
+      <div class="chart-box"><canvas id="types-chart"></canvas></div>
+    </section>
+
+    <section class="panel">
+      <h2>События по severity</h2>
+      <p class="muted">Распределение по уровням критичности за последние 24 часа.</p>
+      <div id="severity-empty" class="empty" hidden>Нет данных за последние 24 часа.</div>
+      <div class="chart-box"><canvas id="severity-chart"></canvas></div>
+    </section>
+
+    <section class="panel">
+      <h2>Топ пользователей по активности</h2>
+      <p class="muted">Пользователи по числу событий за последние 24 часа.</p>
+      <div id="users-empty" class="empty" hidden>Нет данных о пользователях за последние 24 часа.</div>
+      <div class="chart-box"><canvas id="users-chart"></canvas></div>
+    </section>
+
+    <section class="panel">
+      <h2>Топ процессов</h2>
+      <p class="muted">Процессы по числу событий за последние 24 часа.</p>
+      <div id="processes-empty" class="empty" hidden>Нет данных о процессах за последние 24 часа.</div>
+      <div class="chart-box"><canvas id="processes-chart"></canvas></div>
+    </section>
+
+    <section class="panel panel-wide">
+      <h2>График событий во времени</h2>
+      <p class="muted">Количество событий по часам за последние 24 часа.</p>
+      <div id="timeline-empty" class="empty" hidden>Нет данных за последние 24 часа.</div>
+      <div class="chart-box chart-box-wide"><canvas id="timeline-chart"></canvas></div>
+    </section>
+  </div>
+{% endblock %}
+{% block scripts %}
+  <script src="/static/dashboard.js"></script>
+{% endblock %}

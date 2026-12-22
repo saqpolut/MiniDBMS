@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} - SIEM</title>
+  <link rel="stylesheet" href="/static/style.css">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">SIEM</div>
+    <nav class="nav">
+      <a class="nav-link{% if active == 'dashboard' %} active{% endif %}" href="/dashboard">Дашборд</a>
+      <a class="nav-link{% if active == 'events' %} active{% endif %}" href="/events">Реестр событий</a>
+      <a class="nav-link" href="/logout">Выход</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="page-header">
+      <p class="eyebrow">Система мониторинга событий безопасности</p>
+      <h1>{{ title }}</h1>
+      {% if subtitle %}<p class="subtitle">{{ subtitle }}</p>{% endif %}
+    </section>
+
+    {% block content %}{{ content | safe }}{% endblock %}
+  </main>
+
+  <script>
+    const token = sessionStorage.getItem('siem_auth');
+    if (token) {
+      document.querySelectorAll('a.nav-link[href]').forEach((link) => {
+        link.addEventListener('click', async (event) => {
+          const href = link.getAttribute('href');
+          if (!href || !href.startsWith('/')) return;
+          if (href === '/logout') {
+            sessionStorage.removeItem('siem_auth');
+            return;
+          }
+          event.preventDefault();
+          const response = await fetch(href, {
+            headers: { Authorization: `Basic ${token}` }
+          });
+          if (response.ok) {
+            document.open();
+            document.write(await response.text());
+            document.close();
+            history.pushState(null, '', href);
+          } else {
+            window.location.href = href;
+          }
+        });
+      });
+    }
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

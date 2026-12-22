@@ -1,0 +1,14 @@
+[
+    {
+        "_id": "doc_002",
+        "age": 30,
+        "city": "Paris",
+        "name": "Bob"
+    },
+    {
+        "_id": "doc_001",
+        "age": 25,
+        "city": "London",
+        "name": "Alice"
+    }
+]

@@ -1,0 +1,16 @@
+.venv
+__pycache__
+*.pyc
+.git
+agent
+my_database
+networks_test
+web
+nginx
+db_server
+db_client
+no_sql_dbms
+TcpProtocol.cpp.bak
+README.md
+DOCKER.md
+docker-compose.yml

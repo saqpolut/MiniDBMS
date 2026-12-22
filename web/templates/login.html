@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход - SIEM</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="login-body">
+  <main class="login-layout">
+    <section class="login-card">
+      <p class="eyebrow">Система мониторинга событий безопасности</p>
+      <h1>Вход в SIEM</h1>
+      <p class="subtitle">Используйте учётные данные, заданные в переменных окружения.</p>
+
+      <form id="login-form" class="form">
+        <label class="field">
+          <span>Логин</span>
+          <input name="username" required autocomplete="username">
+        </label>
+        <label class="field">
+          <span>Пароль</span>
+          <input name="password" type="password" required autocomplete="current-password">
+        </label>
+        <button class="button" type="submit">Войти</button>
+      </form>
+
+      <p id="error" class="error" hidden>Неверный логин или пароль</p>
+      <p class="hint">После входа откроется дашборд.</p>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('login-form');
+    const error = document.getElementById('error');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      error.hidden = true;
+
+      const username = form.elements.username.value;
+      const password = form.elements.password.value;
+      const token = btoa(`${username}:${password}`);
+
+      const response = await fetch('/login', {
+        method: 'POST',
+        headers: { Authorization: `Basic ${token}` }
+      });
+
+      if (response.ok) {
+        sessionStorage.setItem('siem_auth', token);
+        const page = await fetch('/dashboard', {
+          headers: { Authorization: `Basic ${token}` }
+        });
+        if (page.ok) {
+          document.open();
+          document.write(await page.text());
+          document.close();
+          history.replaceState(null, '', '/dashboard');
+        } else {
+          window.location.href = '/dashboard';
+        }
+      } else {
+        error.hidden = false;
+      }
+    });
+  </script>
+</body>
+</html>
